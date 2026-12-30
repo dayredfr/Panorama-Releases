@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1015">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="same-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src blob:; base-uri 'none'; form-action 'none'">
+  <script>
+    window.__PANORAMA_HASH = location.hash;
+    const telegramHash = location.hash.slice(1).split("&").filter(p=>p.startsWith("tgWebApp")).join("&");
+    if(location.hash)history.replaceState(null,"",location.pathname+(telegramHash?"#"+telegramHash:""));
+    if(telegramHash)document.write('<script src="https://telegram.org/js/telegram-web-app.js?65"><\/script>');
+  </script>
+  <title>Panorama · Редактор</title>
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <main id="studio" hidden>
+    <header class="st-top">
+      <div class="st-wordmark"><span id="st-mark"></span><div>Panorama<small id="st-mode"></small></div></div>
+      <div class="st-actions">
+        <button type="button" id="st-undo" aria-label="Отменить"></button>
+        <button type="button" id="st-redo" aria-label="Повторить"></button>
+        <button type="button" id="st-send" class="st-primary">Отправить</button>
+      </div>
+    </header>
+    <div class="st-work">
+      <section class="st-stage" aria-label="Предпросмотр">
+        <div id="st-pages"></div>
+        <div id="st-screen"><div id="st-wall"></div><div id="st-head"></div><div id="st-board"></div><div id="st-dock"></div></div>
+        <div id="st-hint"></div>
+      </section>
+      <section class="st-inspector">
+        <nav id="st-tabs" aria-label="Настройки"></nav>
+        <div id="st-panel"></div>
+      </section>
+    </div>
+    <div id="st-notice" hidden role="status" aria-live="polite"></div>
+    <div id="st-modal" hidden><section role="dialog" aria-modal="true" aria-labelledby="st-title"><div class="st-modal-title"><h2 id="st-title"></h2><button type="button" id="st-close" aria-label="Закрыть"></button></div><div id="st-content"></div></section></div>
+    <input hidden type="file" accept="image/*" id="st-photo">
+  </main>
+  <script src="defaults.js"></script>
+  <script src="editor.js"></script>
+  <script src="transport.js"></script>
+</body>
+</html>
